@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultaat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>Resultaat</h1>
+        {% if error %}
+    <div class="upload-box">
+        <p><strong>Fout:</strong></p>
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+{% if equation and not error %}
+    <h3>Getypte vergelijking:</h3>
+    <p>{{ equation }}</p>
+
+    <h3>Oplossing:</h3>
+    <p>{{ answer }}</p>
+{% endif %}
+
+{% if filename %}
+    <p class="subtitle">De afbeelding werd succesvol geüpload.</p>
+
+    <img class="uploaded-image"
+         src="{{ url_for('static', filename='uploads/' + filename) }}"
+         alt="Geüploade afbeelding">
+
+    <div class="upload-box">
+        <p><strong>Herkende tekst uit foto:</strong></p>
+        <p>{{ extracted_text }}</p>
+        <p><strong>Oplossing:</strong></p>
+<p>{{ answer }}</p>
+    </div>
+{% endif %}
+
+{% if not equation and not filename %}
+    <p class="subtitle">Geen resultaat gevonden.</p>
+{% endif %}
+
+<a href="/">Terug naar home</a>
+<br>
+<a href="/history">Ga naar history</a>
+
+    </div>
+</div>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div id="sideMenu" class="side-menu">
+    <button class="close-btn" onclick="toggleMenu()">×</button>
+    <h2>Math Solver</h2>
+
+    <a href="/"> ◉ Home</a>
+    <a href="/history"> ◉ History</a>
+    <a href="/result"> ◉ Resultaat</a>
+</div>
+
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+<script src="{{ url_for('static', filename='code.js') }}"></script>
+
+<footer class="footer">
+    Math Solver © 2026 - Akram Al-Khayat
+</footer>
+
+</body>
+</html>

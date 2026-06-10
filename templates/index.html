@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Math Solver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="topbar">
+    <h2>Math Solver</h2>
+
+    <div class="toplinks">
+        <a href="/">Home</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+    </div>
+</div>
+
+<div class="page">
+    <div class="card">
+        <h1>Math Solver</h1>
+        <p class="subtitle">Upload een foto van een wiskundige vergelijking.</p>
+
+        <div class="upload-box">
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/*">
+                <img id="preview" class="uploaded-image" style="display:none;">
+                <button type="submit">Upload</button>
+            </form>
+
+            <hr>
+
+<h3>Of typ een vergelijking</h3>
+
+<form action="/solve_text" method="POST">
+    <input
+        type="text"
+        name="equation"
+        placeholder="bv. 2*x + 5 = 15"
+        required
+    >
+    <button type="submit">Los op</button>
+</form>
+
+            <p class="message"></p>
+        </div>
+
+        <a href="/history">Ga naar history</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='code.js') }}"></script>
+
+<footer class="footer">
+    Math Solver © 2026 - Akram Al-Khayat
+</footer>
+
+</body>
+</html>

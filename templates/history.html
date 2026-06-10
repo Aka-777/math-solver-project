@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+
+        <h1>History</h1>
+        <form action="/clear_history" method="POST">
+    <button type="submit">Clear history</button>
+</form>
+
+{% if rows %}
+    <div class="upload-box">
+        {% for row in rows %}
+            <p><strong>Vergelijking:</strong> {{ row[0] }}</p>
+            <p><strong>Oplossing:</strong> {{ row[1] }}</p>
+            <p><strong>Bron:</strong> {{ row[2] }}</p>
+            <p><strong>Datum:</strong> {{ row[3] }}</p>
+            <hr>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="subtitle">Nog geen geschiedenis beschikbaar.</p>
+{% endif %}
+
+<a href="/">Terug naar home</a> 
+    </div>
+</div>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div id="sideMenu" class="side-menu">
+    <button class="close-btn" onclick="toggleMenu()">×</button>
+    <h2>Math Solver</h2>
+
+    <a href="/"> ◉ Home</a>
+    <a href="/history"> ◉ History</a>
+    <a href="/result"> ◉ Resultaat</a>
+</div>
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+<script src="{{ url_for('static', filename='code.js') }}"></script>
+
+<footer class="footer">
+    Math Solver © 2026 - Akram Al-Khayat
+</footer>
+
+</body>
+</html>
